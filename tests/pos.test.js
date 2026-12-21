@@ -1,17 +1,23 @@
-﻿const request = require('supertest');
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
-const app = require('../src/app');
 
-const DB_FILE = path.join(__dirname, '../data/db.json');
+// Pakai database khusus tes, dan bersihkan SEBELUM aplikasi di-load
+process.env.NODE_ENV = 'test';
+const TEST_DB_FILE = path.join(__dirname, '../data/db.test.json');
+if (fs.existsSync(TEST_DB_FILE)) {
+  fs.unlinkSync(TEST_DB_FILE);
+}
+
+const request = require('supertest');
+const app = require('../src/app');
 
 describe('Katha Coffee POS API Test', () => {
   let kasirToken = '';
   let adminToken = '';
 
-  beforeAll(() => {
-    if (fs.existsSync(DB_FILE)) {
-      fs.unlinkSync(DB_FILE);
+  afterAll(() => {
+    if (fs.existsSync(TEST_DB_FILE)) {
+      fs.unlinkSync(TEST_DB_FILE);
     }
   });
 

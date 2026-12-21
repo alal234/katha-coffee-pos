@@ -1,3 +1,5 @@
 ﻿node_modules/
 .env
 certs/
+data/db.json
+data/db.test.json

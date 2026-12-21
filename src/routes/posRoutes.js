@@ -6,7 +6,9 @@ const { authenticateToken, authorizeRoles } = require('../middlewares/authMiddle
 const router = express.Router();
 
 const DATA_DIR = path.join(__dirname, '../../data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
+const DB_FILE = process.env.NODE_ENV === 'test'
+  ? path.join(DATA_DIR, 'db.test.json')
+  : path.join(DATA_DIR, 'db.json');
 
 const DEFAULT_MENU = [
   // Signature Coffee
